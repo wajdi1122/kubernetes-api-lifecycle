@@ -1,0 +1,55 @@
+
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "ubuntu/jammy64"
+
+  # Shared folders
+  config.vm.synced_folder "..", "/api-lifecycle-lab",
+    create: true
+
+  # Control Plane
+  config.vm.define "control-plane" do |cp|
+    cp.vm.hostname = "cis-control-plane"
+
+    cp.vm.network "private_network",
+      ip: "192.168.56.10"
+
+    cp.vm.provider "virtualbox" do |vb|
+      vb.name = "cis-control-plane"
+      vb.memory = 4096
+      vb.cpus = 2
+      vb.gui = false
+    end
+  end
+
+  # Worker Node 1
+  config.vm.define "worker" do |worker|
+    worker.vm.hostname = "cis-worker"
+
+    worker.vm.network "private_network",
+      ip: "192.168.56.11"
+
+    worker.vm.provider "virtualbox" do |vb|
+      vb.name = "cis-worker"
+      vb.memory = 4096
+      vb.cpus = 2
+      vb.gui = false
+    end
+  end
+
+  # Worker Node 2
+  config.vm.define "worker-2" do |worker2|
+    worker2.vm.hostname = "cis-worker-2"
+
+    worker2.vm.network "private_network",
+      ip: "192.168.56.12"
+
+    worker2.vm.provider "virtualbox" do |vb|
+      vb.name = "cis-worker-2"
+      vb.memory = 2048
+      vb.cpus = 2
+      vb.gui = false
+    end
+  end
+
+end

@@ -1,0 +1,1 @@
+{"virtualbox":{"/api-lifecycle-lab":{"create":true,"guestpath":"/api-lifecycle-lab","hostpath":"C:/Users/Best Lab/Desktop/travaille/travaille 11-10-2026 API K8S","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"C:/Users/Best Lab/Desktop/travaille/travaille 11-10-2026 API K8S/cluster k3S","disabled":false,"__vagrantfile":true}}}
